@@ -23,6 +23,26 @@ create table if not exists public.perfiles (
 );
 comment on column public.perfiles.rol is 'ALL=Administrador general, ADM=Adm. de depósitos, STK=Control de Stock, ENC=Encargado, AUD=Auditoría';
 
+-- Cuenta protegida (desarrollador): siempre Administrador general y activa.
+alter table public.perfiles add column if not exists protegido boolean not null default false;
+comment on column public.perfiles.protegido is 'Cuenta del desarrollador: no se puede desactivar ni quitarle el rol ALL. Solo se desprotege desde el SQL Editor.';
+
+create or replace function public.proteger_perfil() returns trigger
+language plpgsql as $$
+begin
+  if tg_op = 'DELETE' then
+    if old.protegido then raise exception 'La cuenta % está protegida: no se puede eliminar.', old.usuario; end if;
+    return old;
+  end if;
+  if new.protegido and (new.rol <> 'ALL' or not new.activo) then
+    raise exception 'La cuenta % está protegida: debe seguir activa y como Administrador general.', new.usuario;
+  end if;
+  return new;
+end $$;
+drop trigger if exists perfiles_proteger on public.perfiles;
+create trigger perfiles_proteger before update or delete on public.perfiles
+  for each row execute function public.proteger_perfil();
+
 -- Rol del usuario conectado (null si no tiene perfil o está inactivo)
 create or replace function public.mi_rol() returns text
 language sql stable security definer set search_path = public as $$
