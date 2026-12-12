@@ -260,7 +260,7 @@ async function loadNov(){
   loaded=true;banner('');NOV=data.map(fromRow);fillSelects();render();
 }
 async function loadUsers(){
-  const {data,error}=await sb.from('perfiles').select('id,usuario,nombre,rol,activo,debe_cambiar,ultimo_ingreso,visto_at');
+  const {data,error}=await sb.from('perfiles').select('*');
   if(error)return;USERS={};for(const u of data){USERS[u.id]=u;names[u.id]=u.nombre||u.usuario}
   const m=USERS[myId];if(m){me=m;if(!m.activo){await sb.auth.signOut();return}}
   upWho();if(!$('#v-config').hidden)renderConfig();
@@ -426,12 +426,13 @@ function renderConfig(){
   if(!owner)return;
   if(!$('#v-config').contains(document.activeElement)){$('#cDep').value=CFG.depositos.join('\n');$('#cTipo').value=CFG.tipos.join('\n');$('#cOri').value=CFG.origenes.join('\n');$('#cRech').value=CFG.rechazos.join('\n')}
   if(!$('#uR').options.length)$('#uR').innerHTML=roleOpts('ADM');
-  const L=Object.values(USERS).sort((a,b)=>(a.nombre||'').localeCompare(b.nombre||''));
-  $('#userList').innerHTML=L.length?`<div class="scroll"><table class="stack"><thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th><th>Último ingreso</th><th>Acciones</th></tr></thead><tbody>${L.map(u=>{const self=u.id===myId;
-    const est=!u.activo?'<span class="pill" style="background:color-mix(in srgb,var(--grey) 20%,transparent)">Desactivado</span>':u.debe_cambiar?'<span class="pill" style="background:color-mix(in srgb,var(--yel) 25%,transparent)">Código provisorio</span>':'<span class="pill" style="background:color-mix(in srgb,var(--green) 20%,transparent)">Activo</span>';
-    return `<tr><td><b>${esc(u.nombre)}</b>${self?' <span class="small">(vos)</span>':''}<div class="small" style="font-family:var(--mono)">${esc(u.usuario)}</div></td><td><select data-ch="${esc(u.id)}" aria-label="Rol de ${esc(u.nombre)}" ${self?'disabled':''}>${roleOpts(u.rol)}</select></td><td>${est}</td><td class="small">${u.ultimo_ingreso?fts(ms(u.ultimo_ingreso)):'Nunca'}</td><td><div class="acts"><button data-reset="${esc(u.id)}">Blanquear contraseña</button>${self?'':`<button data-tog="${esc(u.id)}">${u.activo?'Desactivar':'Activar'}</button>`}</div></td></tr>`}).join('')}</tbody></table></div>`:'<p class="small">Todavía no hay usuarios.</p>';
+  const L=Object.values(USERS).sort((a,b)=>(b.protegido?1:0)-(a.protegido?1:0)||(a.nombre||'').localeCompare(b.nombre||''));
+  $('#userList').innerHTML=L.length?`<div class="scroll"><table class="stack"><thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th><th>Último ingreso</th><th>Acciones</th></tr></thead><tbody>${L.map(u=>{const self=u.id===myId,prot=!!u.protegido,ajena=prot&&!self;
+    const est=prot?'<span class="pill" style="background:color-mix(in srgb,var(--brand) 18%,transparent)">🔒 Protegida</span>':!u.activo?'<span class="pill" style="background:color-mix(in srgb,var(--grey) 20%,transparent)">Desactivado</span>':u.debe_cambiar?'<span class="pill" style="background:color-mix(in srgb,var(--yel) 25%,transparent)">Código provisorio</span>':'<span class="pill" style="background:color-mix(in srgb,var(--green) 20%,transparent)">Activo</span>';
+    return `<tr><td><b>${esc(u.nombre)}</b>${self?' <span class="small">(vos)</span>':''}<div class="small" style="font-family:var(--mono)">${esc(u.usuario)}</div></td><td><select data-ch="${esc(u.id)}" aria-label="Rol de ${esc(u.nombre)}" ${self||prot?'disabled':''}>${roleOpts(u.rol)}</select></td><td>${est}</td><td class="small">${u.ultimo_ingreso?fts(ms(u.ultimo_ingreso)):'Nunca'}</td><td>${ajena?'<span class="small">Cuenta del desarrollador: solo su dueño la modifica.</span>':`<div class="acts">${self?'<button data-mypw="1">Cambiar mi contraseña</button>':`<button data-reset="${esc(u.id)}">Blanquear contraseña</button><button data-tog="${esc(u.id)}">${u.activo?'Dar de baja':'Reactivar'}</button>`}</div>`}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="small">Todavía no hay usuarios.</p>';
   $$('#userList [data-ch]').forEach(x=>x.addEventListener('change',async()=>{try{await api({accion:'actualizar',id:x.dataset.ch,rol:x.value})}catch(e){$('#uE').textContent=e.message}}));
-  $$('#userList [data-tog]').forEach(x=>x.addEventListener('click',async()=>{x.disabled=true;try{await api({accion:'actualizar',id:x.dataset.tog,activo:!USERS[x.dataset.tog].activo})}catch(e){$('#uE').textContent=e.message}x.disabled=false}));
+  $$('#userList [data-mypw]').forEach(x=>x.addEventListener('click',()=>showChange(true)));
+  $$('#userList [data-tog]').forEach(x=>x.addEventListener('click',async()=>{const u=USERS[x.dataset.tog];if(u.activo&&!confirm(`¿Dar de baja a ${u.nombre}? No podrá ingresar hasta que lo reactives. Sus novedades y la trazabilidad se conservan.`))return;x.disabled=true;try{await api({accion:'actualizar',id:x.dataset.tog,activo:!USERS[x.dataset.tog].activo})}catch(e){$('#uE').textContent=e.message}x.disabled=false}));
   $$('#userList [data-reset]').forEach(x=>x.addEventListener('click',async()=>{x.disabled=true;try{const r=await api({accion:'blanquear',id:x.dataset.reset});showCode(USERS[x.dataset.reset],r.codigo,'Contraseña blanqueada')}catch(e){$('#uE').textContent='No se pudo blanquear: '+e.message}x.disabled=false}));
 }
 function showCode(u,code,title){
@@ -475,18 +476,36 @@ $('#modeBtn').addEventListener('click',()=>{const m=document.documentElement.dat
 const DOM=import.meta.env.VITE_EMAIL_DOMAIN||'usuarios.mercomat.app';
 const IDLE=60*60*1000;let lastAct=Date.now(),logoutMsg='';
 function showLogin(msg){unsubscribe();me=null;myId=null;owner=false;NOV=[];closeDrawer();document.body.classList.add('locked');$('#lgMsg').hidden=true;$('#cpForm').hidden=true;$('#lgForm').hidden=false;$('#lgE').textContent=msg||'';$('#lgP').value='';setTimeout(()=>$('#lgU').focus(),50);$('#bellWrap').hidden=true}
-function showChange(){document.body.classList.add('locked');$('#lgMsg').hidden=true;$('#lgForm').hidden=true;$('#cpForm').hidden=false;$('#cpHi').textContent='Hola '+(me?.nombre||'')+'. Es tu primer ingreso o se blanqueó tu contraseña: elegí una nueva para continuar.';$('#cp1').value='';$('#cp2').value='';$('#cp1').focus()}
+let cpVol=false; // true = cambio voluntario (ya está adentro); false = obligatorio
+function showChange(vol=false){cpVol=!!vol;closeDrawer();document.body.classList.add('locked');$('#lgMsg').hidden=true;$('#lgForm').hidden=true;$('#cpForm').hidden=false;
+  $('#cpHi').textContent=cpVol?'Ingresá tu contraseña actual y elegí una nueva.':'Hola '+(me?.nombre||'')+'. Es tu primer ingreso o se blanqueó tu contraseña: elegí una nueva para continuar.';
+  $('#cpOldW').hidden=!cpVol;$('#cpX').hidden=!cpVol;$('#cpE').textContent='';$('#cp0').value='';$('#cp1').value='';$('#cp2').value='';(cpVol?$('#cp0'):$('#cp1')).focus()}
+$('#cpX').addEventListener('click',()=>{cpVol=false;$('#cpForm').hidden=true;upWho()});
+$('#btnPw').addEventListener('click',()=>showChange(true));
+// Traduce los errores de Supabase a algo entendible (y distingue conexión de credenciales)
+function errLogin(x){
+  const m=String(x?.message||x||''),st=x?.status;
+  if(x?.name==='AuthRetryableFetchError'||st===0||/fetch|network|NAME_NOT_RESOLVED|timeout/i.test(m))return 'No hay conexión con el servidor. Revisá internet; si sigue, avisá al desarrollador (el proyecto de Supabase puede estar pausado).';
+  if(/rate|too many/i.test(m)||st===429)return 'Demasiados intentos. Esperá unos minutos o pedí que blanqueen tu contraseña.';
+  if(/banned/i.test(m))return 'Tu usuario está dado de baja. Consultá al Administrador general.';
+  if(/not confirmed/i.test(m))return 'Tu usuario no está confirmado. Pedile al Administrador general que lo revise.';
+  if(/invalid login|invalid.*credentials/i.test(m))return 'Usuario o contraseña incorrectos.';
+  return 'No se pudo ingresar: '+m;
+}
+const toEmail=u=>`${String(u).trim().toLowerCase().split('@')[0]}@${DOM}`;
 upWho=()=>{const r=role();if(!r)return;
   document.body.classList.remove('locked');
   $('#who').innerHTML=`<span>Rol activo:</span> <b>${esc(r==='ALL'?'Administrador general':ROLES[r]||'')}</b> <span>· ${esc(names[myId]||'')}</span>`;
   $('#mode').innerHTML='<i></i>'+({ALL:'<b>Administrador general:</b> ves el circuito completo y todas las acciones, incluida la eliminación.',STK:'<b>Control de Stock:</b> revisás, aprobás con N° de ajuste o rechazás con motivo.',ADM:'<b>Adm. de depósitos:</b> cargás novedades firmadas y seguís su aprobación.',ENC:'<b>Encargado de depósito:</b> consulta de novedades.',AUD:'<b>Auditoría:</b> consulta y revisión de tickets finalizados.'}[r]||'');
-  $('#btnNew').hidden=!can('crear');$('#btnOut').hidden=false;
+  $('#btnNew').hidden=!can('crear');$('#btnOut').hidden=false;$('#btnPw').hidden=false;
   $('nav.tabs [data-t=config]').hidden=!owner;document.body.classList.toggle('adm',owner);if(!owner&&!$('#v-config').hidden)showTab('bandeja');render()};
 async function afterLogin(fresh){
   const {data:{user:u}}=await sb.auth.getUser();
   if(!u)return showLogin('');
-  const {data:p}=await sb.from('perfiles').select('*').eq('id',u.id).maybeSingle();
-  if(!p||!p.activo){logoutMsg='Tu usuario está desactivado o todavía no fue habilitado. Consultá al Administrador general.';await sb.auth.signOut();return}
+  const {data:p,error:pe}=await sb.from('perfiles').select('*').eq('id',u.id).maybeSingle();
+  if(pe){logoutMsg='Ingresaste, pero no se pudo leer tu perfil ('+pe.message+'). Avisá al desarrollador: puede faltar ejecutar supabase/schema.sql.';await sb.auth.signOut();return}
+  if(!p){logoutMsg='Tu usuario existe pero no tiene perfil en la app. El desarrollador debe ejecutar supabase/recuperar-acceso.sql o crearte desde Configuración y roles.';await sb.auth.signOut();return}
+  if(!p.activo){logoutMsg=p.debe_cambiar&&!p.ultimo_ingreso?'Tu usuario todavía no fue habilitado. Consultá al Administrador general.':'Tu usuario está dado de baja. Consultá al Administrador general.';await sb.auth.signOut();return}
   me=p;myId=p.id;owner=p.rol==='ALL';names[myId]=p.nombre;
   if(p.debe_cambiar)return showChange();
   seenAt=ms(p.visto_at)||0;lastAct=Date.now();
@@ -499,21 +518,29 @@ $('#lgForm').addEventListener('submit',async e=>{
   e.preventDefault();const er=$('#lgE'),u=$('#lgU').value.trim().toLowerCase(),pw=$('#lgP').value;er.textContent='';
   if(!u||!pw)return er.textContent='Completá usuario y contraseña.';
   $('#lgB').disabled=true;
-  try{const {error}=await sb.auth.signInWithPassword({email:u.includes('@')?u:`${u}@${DOM}`,password:pw});
-    if(error){er.textContent=/rate|too many/i.test(error.message)?'Demasiados intentos. Esperá unos minutos o pedí que blanqueen tu contraseña.':'Usuario o contraseña incorrectos.';return}
+  try{const {error}=await sb.auth.signInWithPassword({email:toEmail(u),password:pw});
+    if(error){er.textContent=errLogin(error);return}
     await afterLogin(true);
-  }catch(x){er.textContent='No se pudo conectar: '+(x.message||x)}finally{$('#lgB').disabled=false}
+  }catch(x){er.textContent=errLogin(x)}finally{$('#lgB').disabled=false}
 });
 $('#cpForm').addEventListener('submit',async e=>{
   e.preventDefault();const er=$('#cpE'),a=$('#cp1').value,b=$('#cp2').value;er.textContent='';
   if(!me)return showLogin('');
+  if(cpVol&&!$('#cp0').value)return er.textContent='Ingresá tu contraseña actual.';
   if(a.length<8||!/[a-zA-Z]/.test(a)||!/\d/.test(a))return er.textContent='Mínimo 8 caracteres, con letras y números.';
   if(a!==b)return er.textContent='Las contraseñas no coinciden.';
   if(a.toLowerCase().includes(me.usuario))return er.textContent='La contraseña no puede contener tu usuario.';
   $('#cpB').disabled=true;
-  try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;
-    const r=await sb.rpc('password_cambiada');if(r.error)throw r.error;await afterLogin(true)}
-  catch(x){er.textContent=/different|same/i.test(x.message||'')?'La contraseña nueva tiene que ser distinta a la provisoria.':'No se pudo guardar: '+(x.message||x)}finally{$('#cpB').disabled=false}
+  try{
+    if(cpVol){ // confirma la contraseña actual antes de cambiarla (PC compartidas)
+      const {error:e0}=await sb.auth.signInWithPassword({email:toEmail(me.usuario),password:$('#cp0').value});
+      if(e0)throw new Error(/invalid/i.test(e0.message)?'La contraseña actual no es correcta.':errLogin(e0));
+    }
+    const {error}=await sb.auth.updateUser({password:a});if(error)throw error;
+    const r=await sb.rpc('password_cambiada');if(r.error)throw r.error;
+    if(cpVol){cpVol=false;$('#cpForm').hidden=true;upWho();banner('Tu contraseña se cambió correctamente.');setTimeout(()=>banner(''),5000)}
+    else await afterLogin(true)}
+  catch(x){er.textContent=/different|same/i.test(x.message||'')?'La contraseña nueva tiene que ser distinta a la anterior.':(x.message||String(x))}finally{$('#cpB').disabled=false}
 });
 $('#btnOut').addEventListener('click',async()=>{logoutMsg='Cerraste sesión.';await sb.auth.signOut()});
 ['click','keydown','pointermove'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
