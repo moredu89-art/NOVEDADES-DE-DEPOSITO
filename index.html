@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novedades de depósito · MERCOMAT</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--brand:#9c1210;--brand2:light-dark(#9c1210,#5e0b0a);--yel:#ffcc2a;--bg:light-dark(#f1f3f6,#0f1012);--paper:light-dark(#fff,#1a1c1f);--mono:'JetBrains Mono',ui-monospace,monospace;--ink:light-dark(#1a1a1a,#f1f1f1);--mut:light-dark(#62666d,#a4a8ae);--line:light-dark(#e3e5e8,#2c2f33);--card:light-dark(#fff,#1a1c1f);--red:#e0352b;--org:#f08a00;--amber:#ffcc2a;--green:#1f9d55;--grey:#8f8582}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;background:var(--card);font-weight:600}
+button.pri{background:var(--yel);color:#5e0b0a;border-color:var(--yel)}button.ok{background:var(--green);color:#fff;border:0}button.bad{background:var(--red);color:#fff;border:0}button.blu{background:var(--org);color:#fff;border:0}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.scroll{overflow-x:auto}.small{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="locked">
+
+<style>
+header{background:var(--brand);color:#fff}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;flex:1 1 300px}.brand img{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.brand h1{font-size:22px;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand h1 em{font-style:normal;font:700 11px var(--mono);letter-spacing:.08em;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.25);color:var(--yel)}
+.brand small{display:block;font-size:13px;color:#f6d3cf;margin-top:2px}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.15)}
+.who span{color:#f6d3cf}.who b{color:#fff}
+#btnNew{border-radius:12px}
+#btnOut{border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);color:#fff}
+#modeBtn{width:44px;height:44px;padding:0;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.15);color:#fff;display:grid;place-items:center}#modeBtn svg{width:22px;height:22px}
+#bellWrap{position:relative;flex:none}
+#bell{width:44px;height:44px;padding:0;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.15);color:#fff;display:grid;place-items:center;position:relative}
+#bell svg{width:22px;height:22px}
+#bellN{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--yel);color:#5e0b0a;font-size:12px;font-weight:800;display:grid;place-items:center}
+#bellN[hidden]{display:none}
+#bellBox{position:absolute;top:52px;left:0;width:min(380px,calc(100vw - 36px));max-height:70vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);z-index:30;border-top:4px solid var(--yel)}
+#bellBox[hidden]{display:none}
+#bellBox h3{font-size:15px;padding:14px 16px 6px}
+.bi{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:10px 16px;font-weight:400}
+.bi b{display:block}.bi.new{background:light-dark(#fff8dc,#2a2410)}
+.subbar{background:#6f0d0c;color:#f6d3cf;font-size:13px}
+.subbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-top:6px;padding-bottom:6px}
+.subbar .mode{flex:1 1 320px}.subbar .mode b{color:#fff}.subbar .mode i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yel);margin-right:6px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs button{background:none;border:0;border-radius:8px;color:#f6d3cf;min-height:36px;padding:6px 12px;font-size:14px}
+nav.tabs button[aria-selected=true]{background:var(--yel);color:#5e0b0a}
+</style>
+<header>
+  <div class="wrap hd">
+    <div id="bellWrap" hidden>
+      <button id="bell" aria-label="Notificaciones" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="bellN" hidden>0</span></button>
+      <div id="bellBox" hidden></div>
+    </div>
+    <div class="brand"><img src="/logo.png" alt="MercoMat"><div><h1>MERCOMAT <em>ERP PALJET</em></h1><small>Trazabilidad de novedades de depósito y ajustes de stock</small></div></div>
+    <button id="modeBtn" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro"></button>
+    <div class="who" id="who">Conectando…</div>
+    <button class="pri" id="btnNew" hidden>+ Nueva novedad</button>
+    <button id="btnOut" hidden>Cerrar sesión</button>
+  </div>
+  <div class="subbar"><div class="wrap">
+    <div class="mode" id="mode"><i></i>Verificando usuario…</div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-t="bandeja" aria-selected="true">Tickets</button>
+      <button role="tab" data-t="tablero" aria-selected="false">Tablero de control</button>
+      <button role="tab" data-t="config" aria-selected="false" hidden>Configuración y roles</button>
+    </nav>
+  </div></div>
+</header>
+
+<style>
+main{padding:20px 0 60px}
+.alert{margin:16px 0 0;padding:12px 14px;border-radius:10px;font-size:15px}
+.alert.r{background:light-dark(#fde4e3,#3a1514);border-left:6px solid var(--red)}.alert.a{background:light-dark(#fff4d6,#3a2f10);border-left:6px solid var(--yel)}
+.alert button{margin-left:8px;min-height:36px;padding:4px 12px}
+.filters{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:14px}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;text-align:left;color:var(--mut);font-weight:700;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+tbody tr{cursor:pointer}tbody tr:hover{background:light-dark(#f5f6f7,#1f2226)}
+.due{font-weight:800;white-space:nowrap}.due.w{color:#b37e00}.due.r{color:var(--red)}.due.ok{color:var(--mut);font-weight:600}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+th.sel,td.sel{width:44px;text-align:center}th.sel input,td.sel input{width:22px;min-height:22px;cursor:pointer}body:not(.adm) .sel{display:none}
+#bulk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;margin-bottom:12px;border:1px solid var(--red);border-radius:12px;background:light-dark(#fff5f4,#2a1514)}#bulk[hidden]{display:none}
+#mine{margin-bottom:18px}#mine h2{font-size:22px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.tk{text-align:left;font-weight:400;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.tk .h{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.steps{display:flex;align-items:center;gap:0;margin:10px 0 2px}
+.steps i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--line)}
+.steps b{flex:1;height:4px;background:var(--line)}
+.steps .on{background:var(--c,var(--yel))}
+.steplab{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+</style>
+<div class="wrap" id="lock"><div class="lockbox">
+  <div id="lgMsg"><h2>Acceso</h2><p id="lockMsg">Verificando…</p></div>
+  <form id="lgForm" hidden novalidate><h2>Iniciar sesión</h2><p class="small">Ingresá con el usuario y la contraseña que te dio el Administrador general.</p>
+    <label for="lgU">Usuario</label><input id="lgU" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="lgP" style="margin-top:10px">Contraseña o código provisorio</label><input id="lgP" type="password" autocomplete="current-password">
+    <p class="err" id="lgE"></p><button class="pri" id="lgB" type="submit" style="width:100%">Ingresar</button>
+    <p class="small" style="margin-top:12px">¿Olvidaste la contraseña? Pedile al Administrador general que la blanquee: te dará un código provisorio nuevo.</p></form>
+  <form id="cpForm" hidden novalidate><h2>Creá tu contraseña</h2><p class="small" id="cpHi">Es tu primer ingreso o se blanqueó tu contraseña: elegí una nueva para continuar.</p>
+    <label for="cp1">Nueva contraseña</label><input id="cp1" type="password" autocomplete="new-password">
+    <label for="cp2" style="margin-top:10px">Repetila</label><input id="cp2" type="password" autocomplete="new-password">
+    <p class="small">Mínimo 8 caracteres, con letras y números.</p>
+    <p class="err" id="cpE"></p><button class="pri" id="cpB" type="submit" style="width:100%">Guardar y entrar</button></form>
+</div></div>
+<main class="wrap">
+  <div id="alerts"></div>
+  <div id="banner" class="alert a" hidden></div>
+
+  <style>
+.kcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:20px 0 18px}
+@media(max-width:1000px){.kcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kc{display:flex;flex-direction:column;justify-content:space-between;min-height:138px;text-align:left;padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.05);font-weight:400;color:var(--ink)}
+.kc .t{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--c,var(--mut))}
+.kc .v{display:flex;align-items:end;justify-content:space-between;gap:8px}
+.kc .v b{font-size:38px;line-height:1;font-weight:800;color:var(--c,var(--ink))}
+.kc .v span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--mut)) 14%,transparent);color:var(--c,var(--mut))}
+.kc.c1{--c:light-dark(#b8860b,#ffcc2a);border-color:color-mix(in srgb,#ffcc2a 55%,transparent)}.kc.c2{--c:light-dark(#d97706,#f5a524);border-color:color-mix(in srgb,#f08a00 45%,transparent)}.kc.c3{--c:light-dark(#1f9d55,#3ccf7d);border-color:color-mix(in srgb,#1f9d55 45%,transparent)}
+.kc.dark{background:light-dark(#5e0b0a,#3a0807);color:#fff;border:0}.kc.dark .t{color:#f6d3cf}.kc.dark .v b{color:#fff;font-size:30px}.kc.dark .v span{background:none;color:#f6d3cf;padding:0}
+.fcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.seg button{min-height:36px;padding:6px 12px;border-radius:9px;font-size:14px;border:0;background:light-dark(#eef0f3,#25282c)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg .cnt{margin-left:auto;font-size:13px;color:var(--mut)}
+.filters{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+.list{display:grid;gap:14px}
+.tc{position:relative;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:pointer}
+.tc:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.tc .r1{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.code{font:700 15px var(--mono);background:light-dark(#1a1a1a,#f1f1f1);color:light-dark(#fff,#111);padding:5px 10px;border-radius:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:light-dark(#f4f5f7,#25282c)}
+.chip.mono{font:600 12px var(--mono);color:var(--mut)}
+.meta{margin-left:auto;font-size:13px;color:var(--mut)}
+.tc .r2{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:14px 0}
+@media(max-width:760px){.tc .r2{grid-template-columns:1fr}}
+.art{font-size:18px;font-weight:700;line-height:1.25;margin:6px 0 4px}
+.obs{font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qbox{text-align:center;padding:10px 16px;border-radius:12px;border:1px solid var(--qc);background:color-mix(in srgb,var(--qc) 8%,var(--paper));min-width:150px}
+.qbox small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--qc)}
+.qbox b{font:700 22px var(--mono);color:var(--qc)}
+.rbox{padding:10px 14px;border-radius:12px;border:1px solid var(--rc);background:color-mix(in srgb,var(--rc) 9%,var(--paper));min-width:190px;text-align:right}
+.rbox small{display:block;font-size:13px;font-weight:700;color:var(--rc)}
+.rbox b{display:block;font:700 16px var(--mono)}.rbox span{font-size:12px;color:var(--mut)}
+.tc .r3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.flow{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.flow i{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:11px;color:#fff;background:var(--line)}
+.flow s{text-decoration:none;width:28px;height:2px;background:var(--line)}
+.flow .on{color:var(--fc)}.flow .on i,.flow s.on{background:var(--fc)}
+.ev{font-size:12px;color:var(--mut)}
+.tc .go{margin-left:auto;min-height:38px;padding:6px 14px;font-size:14px;border:0;background:light-dark(#f1f3f6,#25282c)}
+.tc .pick{width:22px;height:22px;min-height:22px;margin:0;cursor:pointer;accent-color:var(--brand);flex:none}
+body:not(.adm) .sel{display:none!important}
+#bulk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;margin-bottom:12px;border:1px solid var(--red);border-radius:12px;background:light-dark(#fff5f4,#2a1514)}#bulk[hidden]{display:none}
+#mine{margin-bottom:18px}#mine h2{font-size:20px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.tk{text-align:left;font-weight:400;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+.tk .h{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.steps{display:flex;align-items:center;margin:10px 0 2px}.steps i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--line)}.steps b{flex:1;height:4px;background:var(--line)}.steps .on{background:var(--c,var(--yel))}
+.steplab{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.due{font-weight:700;white-space:nowrap;font-size:13px}.due.w{color:#b37e00}.due.r{color:var(--red)}.due.ok{color:var(--mut);font-weight:500}
+.empty{padding:40px;text-align:center;color:var(--mut);background:var(--paper);border-radius:16px;border:1px solid var(--line)}
+</style>
+  <section id="v-bandeja">
+    <div class="kcards">
+      <button class="kc st" data-f=""><div class="t">TOTAL NOVEDADES</div><div class="v"><b id="kTOT">–</b><span>tickets</span></div></button>
+      <button class="kc st c1" data-f="PEND"><div class="t">1. PENDIENTES DE APROBACIÓN</div><div class="v"><b id="kPEND">–</b><span>Etapa 1</span></div></button>
+      <button class="kc st c2" data-f="PROC"><div class="t">2. EN REVISIÓN DE STOCK</div><div class="v"><b id="kPROC">–</b><span>Etapa 2</span></div></button>
+      <button class="kc st c3" data-f="FIN"><div class="t">3. FINALIZADAS</div><div class="v"><b id="kFIN">–</b><span id="kFINd">–</span></div></button>
+      <div class="kc dark"><div class="t">TIEMPO PROM. DE CIERRE</div><div class="v"><b id="kAVG">—</b><span>ciclo completo</span></div></div>
+    </div>
+    <div id="mine" hidden><h2>Mis subidas pendientes de aprobación</h2><div class="cards" id="mineCards"></div></div>
+    <div class="fcard">
+      <div class="seg" id="seg">
+        <button data-e="ABIERTAS" aria-pressed="true">Abiertas</button><button data-e="" aria-pressed="false">Todas</button><button data-e="PEND" aria-pressed="false">1. Pendientes</button><button data-e="PROC" aria-pressed="false">2. En revisión</button><button data-e="CERR" aria-pressed="false">3. Aprobadas</button><button data-e="RECH" aria-pressed="false">3. Rechazadas</button><button data-e="VENC" aria-pressed="false">Vencidas</button>
+        <span class="cnt">Mostrando <b id="cnt">0</b> registros</span>
+      </div>
+      <input type="hidden" id="fe" value="ABIERTAS">
+      <div class="filters">
+        <div class="q"><label for="fq">Buscar</label><input id="fq" type="search" placeholder="N° novedad, código Paljet, artículo, encargado o N° ajuste…"></div>
+        <div><label for="fm">Mes</label><select id="fm"></select></div>
+        <div><label for="fd">Depósito</label><select id="fd"></select></div>
+        <div><label for="ft">Tipo</label><select id="ft"></select></div>
+        <div><button id="btnExp" style="width:100%">Exportar Excel</button></div>
+        <label class="sel" style="display:flex;gap:8px;align-items:center;margin:0;min-height:44px;color:var(--ink);font-size:14px"><input type="checkbox" id="selAll" style="width:22px;min-height:22px"> Seleccionar todo</label>
+      </div>
+    </div>
+    <div id="bulk" hidden><b id="bulkN"></b><button class="bad" id="bulkDel">Eliminar seleccionadas</button><button id="bulkClr">Quitar selección</button></div>
+    <div id="bulkPanel"></div>
+    <div class="list" id="rows"><div class="empty">Cargando novedades…</div></div>
+  </section>
+
+<style>
+.bar-row{display:grid;grid-template-columns:minmax(0,11em) 1fr 3em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bar{height:14px;border-radius:7px;background:var(--brand)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.panel{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.panel h3{font-size:19px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{border-left:6px solid var(--c,var(--ink));padding:6px 12px}.kpi b{display:block;font-size:34px;line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
+.note{padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:12px}
+.note.r{background:light-dark(#fde4e3,#3a1514)}.note.g{background:light-dark(#dff5ea,#0f2d1f)}.note.a{background:light-dark(#fff4d6,#3a2f10)}
+.hits button{display:block;width:100%;text-align:left;margin-top:4px}
+#lock{display:none;padding:48px 18px}body.locked #lock{display:block}body.locked main,body.locked .subbar,body.locked #modeBtn+.who,body.locked #btnOut,body.locked #btnNew,body.locked #bellWrap{display:none!important}
+.lockbox{background:var(--paper);max-width:440px;margin:0 auto;border:1px solid var(--line);border-top:6px solid var(--brand);border-radius:14px;padding:28px}.lockbox h2{font-size:28px;margin-bottom:8px}
+</style>
+  <section id="v-tablero" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="panel"><h3>Cierre de mes: abiertas por mes</h3><div id="gMes"></div></div>
+      <div class="panel"><h3>Resultado de los tickets finalizados</h3><div id="gRes"></div></div>
+      <div class="panel"><h3>Novedades por tipo</h3><div id="gTipo"></div></div>
+      <div class="panel"><h3>Por depósito</h3><div id="gDep"></div></div>
+      <div class="panel"><h3>Motivos de rechazo</h3><div id="gRech"></div></div>
+      <div class="panel"><h3>Artículos más recurrentes</h3><div id="gArt"></div></div>
+      <div class="panel"><h3>Alertas de control interno</h3><div id="gAlert"></div></div>
+    </div>
+  </section>
+
+  <section id="v-config" hidden>
+    <div class="grid2">
+      <div class="panel" style="grid-column:1/-1">
+        <h3>Usuarios y contraseñas</h3>
+        <p class="small"><b>Adm. de depósitos:</b> carga novedades firmadas y sigue sus tickets. <b>Control de Stock:</b> aprueba con N° de ajuste o rechaza con motivo. <b>Encargado</b> y <b>Auditoría:</b> consultan. El <b>Administrador general</b> puede todo, incluida la gestión de usuarios.</p>
+        <h3 style="margin-top:14px;font-size:16px">Crear usuario</h3>
+        <div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))"><div><label for="uU">Usuario</label><input id="uU" autocapitalize="none" spellcheck="false" placeholder="ej. eibarra"></div><div><label for="uN">Nombre y apellido</label><input id="uN" placeholder="ej. Emilio Ibarra"></div><div><label for="uR">Rol</label><select id="uR"></select></div><div style="align-self:end"><button class="pri" id="uAdd" style="width:100%">Crear y generar código</button></div></div>
+        <p class="err" id="uE"></p>
+        <div id="codeBox"></div>
+        <div id="userList" style="margin-top:8px"></div>
+      </div>
+      <div class="panel" style="grid-column:1/-1">
+        <h3>Listas</h3>
+        <p class="small">Un valor por línea.</p>
+        <label for="cDep">Depósitos</label><textarea id="cDep" rows="6"></textarea>
+        <label for="cTipo" style="margin-top:10px">Tipos de novedad</label><textarea id="cTipo" rows="8"></textarea>
+        <label for="cOri" style="margin-top:10px">Origen</label><textarea id="cOri" rows="5"></textarea>
+        <label for="cRech" style="margin-top:10px">Motivos de rechazo</label><textarea id="cRech" rows="5"></textarea>
+        <button class="pri" id="cSave" style="margin-top:12px">Guardar listas</button> <span class="small" id="cMsg"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20}.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(660px,100%);background:var(--paper);z-index:21;overflow-y:auto;transform:translateX(105%);transition:transform .2s;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.drawer.on{transform:none}
+.dh{position:sticky;top:0;background:var(--paper);display:flex;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);border-top:5px solid var(--brand);z-index:2}
+.dh h2{font-size:22px;flex:1}
+.db{padding:18px}.db section{margin-bottom:22px}.db h3{font-size:15px;color:var(--mut);font-weight:600;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.kv div span{display:block;font-size:13px;color:var(--mut)}
+.photos{display:flex;flex-wrap:wrap;gap:8px}.photos div{position:relative}
+.photos a{display:block;width:104px;height:104px;border-radius:10px;overflow:hidden;background:light-dark(#f2f3f5,#24272b);border:1px solid var(--line)}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos .delp{position:absolute;top:4px;right:4px;min-height:32px;width:32px;padding:0;background:var(--red);color:#fff;border:0}
+.tl{border-left:4px solid var(--line);padding-left:14px}.tl div{margin-bottom:10px;font-size:14px}.tl b{display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fg .full{grid-column:1/-1}
+@media(max-width:520px){.fg,.kv{grid-template-columns:1fr}}
+.it{display:grid;grid-template-columns:8em 1fr 5.5em 9em 44px;gap:6px;margin-bottom:6px}
+@media(max-width:640px){.it{grid-template-columns:1fr 1fr}.it .art{grid-column:1/-1;order:-1}}
+.it button{padding:0;min-height:44px}
+.err{color:var(--red);font-size:14px;min-height:1em}
+.req{border:2px dashed var(--yel);border-radius:12px;padding:12px}
+.big{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
+.big .steps{flex:1;margin:0}
+</style>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dh"><h2 id="dTitle">Novedad</h2><button id="dClose" aria-label="Cerrar">✕</button></div>
+  <div class="db" id="dBody"></div>
+</aside>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
