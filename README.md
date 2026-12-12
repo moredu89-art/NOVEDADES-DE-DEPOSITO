@@ -74,7 +74,7 @@ npm run dev          # http://localhost:5173 (la creación de usuarios necesita 
 - *Crear usuario*: usuario + nombre + rol → la app muestra un **código provisorio** (una sola vez).
 - Al primer ingreso, el empleado debe **crear su contraseña** (8+ caracteres, letras y números).
 - *Blanquear contraseña*: genera un código provisorio nuevo.
-- *Desactivar*: bloquea el ingreso de inmediato.
+- *Dar de baja / Reactivar*: bloquea o devuelve el ingreso (no se borra: sus novedades y la trazabilidad se conservan).
 - Cambiar roles, editar listas (depósitos, tipos, orígenes, motivos de rechazo).
 - Eliminar novedades (individual o masivo) con motivo: queda copia en la tabla `bajas`.
 
@@ -92,6 +92,29 @@ npm run dev          # http://localhost:5173 (la creación de usuarios necesita 
 Supabase limita los intentos de ingreso fallidos repetidos.
 
 ---
+
+## Acceso del desarrollador (cuenta protegida)
+
+La cuenta del desarrollador es un **Administrador general protegido**:
+- Nadie (ni otro administrador) puede darla de baja, quitarle el rol, blanquearle la contraseña ni borrarla.
+  Lo impide la base de datos (trigger `perfiles_proteger`) y la API.
+- Solo su dueño cambia su contraseña (botón **Mi contraseña**, pide la actual).
+- La protección solo se quita a mano en el SQL Editor (`update perfiles set protegido=false where usuario='…'`).
+
+**Instalar la protección en una base existente (una vez):** SQL Editor → ejecutar `supabase/migracion-01-cuenta-protegida.sql`.
+
+**Crear o recuperar la cuenta** (si perdiste la contraseña o quedó inactiva/sin rol). Dos caminos, ambos re-ejecutables:
+
+1. Desde la PC (Node + `.env` con la service_role key):
+   ```bash
+   npm run crear-admin -- <usuario> "<Nombre>" <NuevaClave2026>
+   ```
+   Si el usuario existe, le pone esa contraseña, lo desbloquea y lo deja como admin protegido; si no existe, lo crea.
+2. Solo con el navegador: SQL Editor → abrir `supabase/recuperar-acceso.sql`, completar usuario, nombre,
+   contraseña y dominio (igual a `VITE_EMAIL_DOMAIN`) → **Run**.
+
+> Importante: el usuario se convierte internamente en `usuario@VITE_EMAIL_DOMAIN`. Si cambiás ese dominio en
+> Vercel, los usuarios existentes dejan de coincidir. No lo cambies sin migrar los correos en Auth.
 
 ## Seguridad
 - La `service_role key` solo vive en Vercel (variable sin prefijo `VITE_`) y en tu `.env` local. Nunca la compartas.

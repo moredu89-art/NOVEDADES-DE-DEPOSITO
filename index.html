@@ -42,7 +42,7 @@ header{background:var(--brand);color:#fff}
 .who{display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.15)}
 .who span{color:#f6d3cf}.who b{color:#fff}
 #btnNew{border-radius:12px}
-#btnOut{border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);color:#fff}
+#btnOut,#btnPw{border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);color:#fff}
 #modeBtn{width:44px;height:44px;padding:0;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.15);color:#fff;display:grid;place-items:center}#modeBtn svg{width:22px;height:22px}
 #bellWrap{position:relative;flex:none}
 #bell{width:44px;height:44px;padding:0;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.15);color:#fff;display:grid;place-items:center;position:relative}
@@ -71,6 +71,7 @@ nav.tabs button[aria-selected=true]{background:var(--yel);color:#5e0b0a}
     <button id="modeBtn" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro"></button>
     <div class="who" id="who">Conectando…</div>
     <button class="pri" id="btnNew" hidden>+ Nueva novedad</button>
+    <button id="btnPw" hidden title="Cambiar mi contraseña">Mi contraseña</button>
     <button id="btnOut" hidden>Cerrar sesión</button>
   </div>
   <div class="subbar"><div class="wrap">
@@ -116,10 +117,12 @@ th.sel,td.sel{width:44px;text-align:center}th.sel input,td.sel input{width:22px;
     <p class="err" id="lgE"></p><button class="pri" id="lgB" type="submit" style="width:100%">Ingresar</button>
     <p class="small" style="margin-top:12px">¿Olvidaste la contraseña? Pedile al Administrador general que la blanquee: te dará un código provisorio nuevo.</p></form>
   <form id="cpForm" hidden novalidate><h2>Creá tu contraseña</h2><p class="small" id="cpHi">Es tu primer ingreso o se blanqueó tu contraseña: elegí una nueva para continuar.</p>
+    <div id="cpOldW" hidden><label for="cp0">Contraseña actual</label><input id="cp0" type="password" autocomplete="current-password" style="margin-bottom:10px"></div>
     <label for="cp1">Nueva contraseña</label><input id="cp1" type="password" autocomplete="new-password">
     <label for="cp2" style="margin-top:10px">Repetila</label><input id="cp2" type="password" autocomplete="new-password">
     <p class="small">Mínimo 8 caracteres, con letras y números.</p>
-    <p class="err" id="cpE"></p><button class="pri" id="cpB" type="submit" style="width:100%">Guardar y entrar</button></form>
+    <p class="err" id="cpE"></p><button class="pri" id="cpB" type="submit" style="width:100%">Guardar</button>
+    <button type="button" id="cpX" hidden style="width:100%;margin-top:8px">Cancelar</button></form>
 </div></div>
 <main class="wrap">
   <div id="alerts"></div>
@@ -219,7 +222,7 @@ body:not(.adm) .sel{display:none!important}
 .note{padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:12px}
 .note.r{background:light-dark(#fde4e3,#3a1514)}.note.g{background:light-dark(#dff5ea,#0f2d1f)}.note.a{background:light-dark(#fff4d6,#3a2f10)}
 .hits button{display:block;width:100%;text-align:left;margin-top:4px}
-#lock{display:none;padding:48px 18px}body.locked #lock{display:block}body.locked main,body.locked .subbar,body.locked #modeBtn+.who,body.locked #btnOut,body.locked #btnNew,body.locked #bellWrap{display:none!important}
+#lock{display:none;padding:48px 18px}body.locked #lock{display:block}body.locked main,body.locked .subbar,body.locked #modeBtn+.who,body.locked #btnOut,body.locked #btnPw,body.locked #btnNew,body.locked #bellWrap{display:none!important}
 .lockbox{background:var(--paper);max-width:440px;margin:0 auto;border:1px solid var(--line);border-top:6px solid var(--brand);border-radius:14px;padding:28px}.lockbox h2{font-size:28px;margin-bottom:8px}
 </style>
   <section id="v-tablero" hidden>
