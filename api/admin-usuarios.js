@@ -32,6 +32,16 @@ export default async function handler(req, res) {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
   b = b || {};
 
+  // La cuenta protegida (desarrollador) solo la puede tocar su propio dueño.
+  async function verificarObjetivo(id) {
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return 'Usuario inválido.';
+    const { data: obj, error } = await sb.from('perfiles').select('protegido').eq('id', id).maybeSingle();
+    if (error) return error.message;
+    if (!obj) return 'El usuario no existe.';
+    if (obj.protegido && id !== who.user.id) return 'Esta cuenta está protegida (desarrollador): solo su dueño puede modificarla.';
+    return null;
+  }
+
   try {
     if (b.accion === 'crear') {
       const usuario = String(b.usuario || '').trim().toLowerCase();
@@ -53,6 +63,8 @@ export default async function handler(req, res) {
 
     if (b.accion === 'blanquear') {
       const id = String(b.id || '');
+      const bloqueo = await verificarObjetivo(id);
+      if (bloqueo) return res.status(403).json({ error: bloqueo });
       const codigo = codigoProvisorio();
       const { error } = await sb.auth.admin.updateUserById(id, { password: codigo });
       if (error) return res.status(400).json({ error: error.message });
@@ -63,6 +75,8 @@ export default async function handler(req, res) {
 
     if (b.accion === 'actualizar') {
       const id = String(b.id || '');
+      const bloqueo = await verificarObjetivo(id);
+      if (bloqueo) return res.status(403).json({ error: bloqueo });
       const cambios = {};
       if (b.rol !== undefined) {
         if (!ROLES.includes(b.rol)) return res.status(400).json({ error: 'Rol inválido.' });
